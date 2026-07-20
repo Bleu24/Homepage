@@ -30,7 +30,7 @@ img {
 
 h1.name {
     margin: 0;
-    font-size: max(2rem, 4.75dvw);
+    font-size: max(1.35rem, 4.75dvw);
     color: var(--white);
     position: absolute;
     top: 85%;
