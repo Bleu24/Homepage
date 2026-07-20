@@ -23,19 +23,22 @@ footer {
     margin: 5rem 6rem;
 }
 
-h1.name {
-    margin: 0;
-    font-size: max(2.5rem, 4.75dvw);
-    color: var(--white);
-    position: absolute;
-    top: 88dvh;
+img {
+    max-inline-size: 100%;
 }
 
-@media (max-width: 1440px) {
-    h1.name {
-        position: absolute;
-        top: 31.5rem;
-    }
+
+h1.name {
+    margin: 0;
+    font-size: max(2rem, 4.75dvw);
+    color: var(--white);
+    position: absolute;
+    top: 85%;
+}
+
+svg {
+    width: max(24px, 2.35vw);
+    fill: var(--blue);
 }
 
 header div.hero {
@@ -46,10 +49,10 @@ header div.hero {
 .img-container {
     max-width: var(--img-container-width);
     flex-shrink: 0;
-    /*flex-grow: 0;*/
     display: flex;
     flex-direction: column;
     align-items: center;
+    position: relative;
 }
 
 .img-container > img {
@@ -61,7 +64,7 @@ header div.hero {
 div.hero section.about-me {
     background-color: var(--bg-box);
     padding: 5rem 3rem 1.5rem;
-    min-height: 580px;
+    min-height: 500px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -72,16 +75,11 @@ section.about-me > h2 {
 }
 
 h2 {
-    font-size: min(7rem, 3.5vw);
+    font-size: min(7rem, 5.5vw);
 }
 
 section.about-me > p {
-    font-size: min(4rem, 1.5vw);
-}
-
-svg {
-    width: 32px;
-    fill: var(--blue);
+    font-size: min(4rem, 1.75vw);
 }
 
 header div.social-links {
@@ -132,13 +130,13 @@ header div.social-links {
 }
 
 .card-header > h3 {
-    font-size: min(2rem, 2dvw);
+    font-size: min(1.15rem, 3.5dvw);
     color: var(--blue);
 }
 
 .card-info {
     background-color: var(--bg-box);
-    min-height: 200px;
+    min-height: 250px;
     padding: 1rem 3rem;
     display: flex;
     flex-direction: column;
@@ -153,18 +151,21 @@ header div.social-links {
 }
 
 p {
-    text-align: justify;
+    font-size: min(1.2rem, 1.2vw);
 }
 
 footer {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 10rem;
 }
 
 .footer-left {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    height: 100%;
 }
 
 .contacts {
@@ -181,11 +182,185 @@ footer {
 
 .footer-left p {
     color: var(--white);
-    font-size: min(1rem, 1.5vw);
+    font-size: min(1.2rem, 1.5vw);
 }
 
 *:focus {
     outline: 3px solid var(--blue);
     outline-offset: 2px;
     outline-style: s;
+}
+
+.footer-right {
+    max-width: 600px;
+    min-width: 200px;
+    flex-shrink: 1;
+}
+
+.footer-right > img {
+    height: 100%;
+    width: 100%;
+}
+
+@media (max-width: 1145px) {
+    div.hero section.about-me {
+        min-height: 400px;
+        padding: 5rem 3rem 1.5rem;
+    }
+
+    header, main, footer {
+        margin: 3rem 4rem;
+    }
+
+    .card-info {
+        padding: 0.5rem 1rem;
+        min-height: 150px;
+        gap:1rem
+    }
+
+    .card-links {
+        gap:0.5rem;
+    }
+
+    .card-header {
+        gap:2rem;
+    }
+}
+
+@media (max-width: 920px) {
+    div.hero section.about-me {
+        min-height: 300px;
+        padding: 3rem 1.5rem 1rem;
+    }
+
+    header, main, footer {
+        margin: 2rem 3rem;
+    }
+}
+
+@media (max-width: 768px) and (min-width:755px) {
+
+    section.cards {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .card > img {
+        width: 100%;
+    }
+
+    .img-container {
+        position: static;
+    }
+
+    .hero {
+        position: relative;
+    }
+
+    h1.name {
+        right: 0;
+        top: -8%;
+    }
+
+    p {
+        font-size: max(0.85rem, 1.5vw);
+    }
+
+    .card-info {
+        padding: 1rem 3rem;
+    }
+}
+
+@media (max-width: 755px) {
+    div.hero {
+        flex-direction: column;
+        position: static;
+    }
+
+    .img-container {
+        position: relative;
+        flex-shrink: 0;
+
+    }
+
+    h1.name {
+        top: 85%;
+    }
+
+    p {
+        font-size: max(0.85rem, 1.5vw);
+    }
+
+    .card-info {
+        padding: 1rem 3rem;
+    }
+
+    section.cards {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .card > img {
+        width: 100%;
+    }
+}
+
+@media (min-width: 425px) and (max-width: 755px) {
+    footer {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 425px) {
+    div.hero {
+        position: static;
+    }
+
+    header, footer, main {
+        margin: 3rem 1.1rem;
+    }
+
+    div.hero section.about-me {
+        min-height: 200px;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    div.hero section.about-me > p {
+        font-size: min(4rem, 3.75vw);;
+    }
+
+    .img-container {
+        position: relative;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    h1.name {
+        top: 85%;
+        font-size: min(1rem);
+    }
+
+    p {
+        font-size: max(0.65rem, 1.5vw);
+    }
+
+    .card-info {
+        padding: 1rem 1.65rem;
+    }
+
+    footer {
+        gap: 1rem
+    }
+
+    .footer-left p {
+        font-size: min(1.2rem, 2.5vw);
+    }
+
+
+    .footer-right {
+        min-width: 190px;
+    }
 }
